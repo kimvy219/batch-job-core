@@ -1,0 +1,20 @@
+# Local MySQL for running the application. Not for production.
+#   docker compose up -d
+# Then run it with SPRING_DATASOURCE_USERNAME / SPRING_DATASOURCE_PASSWORD matching MYSQL_USER / MYSQL_PASSWORD below.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: batch-job-core-mysql
+    environment:
+      MYSQL_DATABASE: batch_core
+      MYSQL_USER: batch
+      MYSQL_PASSWORD: ${DB_PASSWORD:-batch}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      TZ: UTC
+    ports:
+      - "3306:3306"
+    volumes:
+      - batch-core-mysql:/var/lib/mysql
+
+volumes:
+  batch-core-mysql:

@@ -1,0 +1,8 @@
+--liquibase formatted sql
+
+--changeset batch-core:003-h2-sequences dbms:h2
+--comment: Tests only. On H2 (MODE=MySQL) Spring Batch detects H2 and uses real sequences instead of the MySQL sequence tables of 001. Skipped on MySQL.
+
+CREATE SEQUENCE IF NOT EXISTS BATCH_STEP_EXECUTION_SEQ START WITH 1 MINVALUE 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS BATCH_JOB_EXECUTION_SEQ START WITH 1 MINVALUE 1 INCREMENT BY 1;
+CREATE SEQUENCE IF NOT EXISTS BATCH_JOB_SEQ START WITH 1 MINVALUE 1 INCREMENT BY 1;

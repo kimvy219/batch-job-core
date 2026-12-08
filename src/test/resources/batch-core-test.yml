@@ -1,0 +1,23 @@
+spring:
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
+  datasource:
+    url: jdbc:h2:mem:batchcore;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  liquibase:
+    change-log: classpath:db/changelog/batch-core/batch-core-changelog.yaml
+
+batch-core:
+  scheduling:
+    enabled: false
+  lock:
+    default-lock-at-least-for: 0s
+  jobs:
+    helloJob:
+      cron: "0 0 1 1 1 *"
+      parameters:
+        greeting: hello

@@ -1,0 +1,8 @@
+# Changesets are Liquibase formatted SQL. Add a new file for every change; never edit an applied changeset.
+databaseChangeLog:
+  # Spring Batch metadata + job lock table, from batch-core
+  - include:
+      file: db/changelog/batch-core/batch-core-changelog.yaml
+  # Tables of this application
+  - include:
+      file: db/changelog/changes/100-sample-customer.sql

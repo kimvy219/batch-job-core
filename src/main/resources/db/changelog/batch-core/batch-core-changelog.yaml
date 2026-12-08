@@ -1,0 +1,13 @@
+# Schema of the batch core: Spring Batch metadata and the job lock table.
+# Applications include this file first from their own master changelog:
+#   - include:
+#       file: db/changelog/batch-core/batch-core-changelog.yaml
+# Changesets are Liquibase formatted SQL. Add a new file for every change; never edit an applied changeset.
+databaseChangeLog:
+  - include:
+      file: db/changelog/batch-core/001-spring-batch-tables.sql
+  - include:
+      file: db/changelog/batch-core/002-job-lock.sql
+  # H2 only (tests); skipped on MySQL
+  - include:
+      file: db/changelog/batch-core/003-h2-sequences.sql

@@ -1,0 +1,44 @@
+spring:
+  config:
+    # secrets live in ./application-secret.yml (git-ignored, working directory = project root)
+    import: optional:file:./application-secret.yml
+  batch:
+    job:
+      enabled: false      # jobs run from their cron, not at startup
+    jdbc:
+      initialize-schema: never   # tables come from Liquibase
+  application:
+    name: batch-job-core
+  datasource:
+    url: jdbc:mysql://localhost:3306/batch_core?serverTimezone=UTC
+    username: root
+    password: ${db.password}
+    hikari:
+      maximum-pool-size: 10
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+batch-core:
+  scheduling:
+    pool-size: 2
+    default-zone: Asia/Ho_Chi_Minh
+  lock:
+    default-lock-at-most-for: 10m
+    default-lock-at-least-for: 10s
+  history:
+    retention-days: 90
+    cron: "0 30 2 * * *"
+  jobs:
+    importCustomersJob:
+      cron: "0 */5 * * * *"
+      parameters:
+        inputFile: ${CUSTOMER_FILE:classpath:sample/customers.csv}
+
+sample:
+  import:
+    chunk-size: 100
+    skip-limit: 10
+
+logging:
+  level:
+    com.batchjob: INFO

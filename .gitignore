@@ -1,0 +1,19 @@
+target/
+workspace/
+logs/
+*.log
+
+### IDE ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+### local secrets ###
+application-secret*.yml
+.env

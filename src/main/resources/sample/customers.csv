@@ -1,0 +1,9 @@
+code,name,email
+c001,Alice Nguyen,alice@example.com
+c002,Bob Tran,BOB@Example.com
+c003,,missing.name@example.com
+c004,Chi Le,chi.le@example.com
+c005,Dung Pham,not-an-email
+c006,Em Hoang,em.hoang@example.com
+c007,Giang Vu,giang.vu@example.com
+c008,Hai Do,hai.do@example.com
